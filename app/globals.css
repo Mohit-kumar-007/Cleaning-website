@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf7f3;
+  --foreground: #1c1712;
+}
+
+@theme inline {
+  /* Brand colors — orange + charcoal-black, warm white content */
+  --color-ink-950: #15110d;
+  --color-ink-900: #1e1811;
+  --color-ink-800: #2b2219;
+  --color-ink-600: #4a3c2d;
+  --color-ink-100: #f2e9dd;
+
+  --color-orange-600: #d1470a;
+  --color-orange-500: #f26a1b;
+  --color-orange-100: #fde7d5;
+
+  --color-mint-600: #1f8f6f;
+  --color-mint-500: #2bb98f;
+  --color-mint-100: #e2f5ec;
+
+  --color-paper: #faf7f3;
+  --color-paper-card: #ffffff;
+  --color-ink: #1c1712;
+  --color-ink-soft: #6b5f52;
+  --color-line: #e8e0d5;
+
+  /* Fonts */
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-worksans);
+  --font-data: var(--font-plexmono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scrollbar-less horizontal carousels */
+.scroll-row {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Torn-edge receipt card */
+.receipt-tear::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 14px;
+  background: radial-gradient(circle at 8px 0, transparent 8px, #fff 8.5px) repeat-x;
+  background-size: 16px 16px;
+}
+
+/* Scroll reveal (progressively enhanced by ScrollReveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Visible focus rings everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--color-orange-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
